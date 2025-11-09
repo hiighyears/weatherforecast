@@ -1,6 +1,7 @@
 const key = 'SL6JSD9WSVBTTFCZJSCTENTRC';
 async function weatherdata(location = 'london',unitGroup='metric') {
     try{
+        
     const reponse = await fetch(`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?unitGroup=${unitGroup}&key=${key}`);
     if (!reponse.ok){
         throw new Error("Failed to fetch weather data");
@@ -23,11 +24,11 @@ function datalooker(data){
     weatherdiv.textContent ='';
     resdiv.textContent = `
     Location: ${resolvedAddress}
-    Temp: ${temp}°C
-    Feels Like: ${feelslike}°C
+    Temp: ${temp}°
+    Feels Like: ${feelslike}°
     Humidity: ${humidity}%
     Condition: ${conditions}
-    High: ${tempmax}°C / Low: ${tempmin}°C
+    High: ${tempmax}° / Low: ${tempmin}°
     `;
 
     weatherdiv.appendChild(resdiv);
