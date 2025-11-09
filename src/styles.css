@@ -1,3 +1,6 @@
 body {
   background-color: wheat;
 }
+.weathercontent div {
+  white-space: pre-line;
+}

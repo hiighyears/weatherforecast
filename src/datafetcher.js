@@ -7,10 +7,31 @@ async function weatherdata(location = 'london',unitGroup='metric') {
         
     }
     const data = await reponse.json();
-    console.log(data); }
+    // console.log(data)
+    datalooker(data); 
+}
     catch (err) {
     console.error(err);
   }
+}
+
+function datalooker(data){
+    const {resolvedAddress,days:{0:{tempmax,tempmin}},currentConditions:{conditions,feelslike,humidity,temp}} = data;
+    console.log(resolvedAddress, conditions, feelslike, humidity, temp,tempmax,tempmin);
+    const weatherdiv = document.querySelector('.weathercontent');
+    const resdiv = document.createElement('div');
+    weatherdiv.textContent ='';
+    resdiv.textContent = `
+    Location: ${resolvedAddress}
+    Temp: ${temp}°C
+    Feels Like: ${feelslike}°C
+    Humidity: ${humidity}%
+    Condition: ${conditions}
+    High: ${tempmax}°C / Low: ${tempmin}°C
+    `;
+
+    weatherdiv.appendChild(resdiv);
+
 }
 
 export {weatherdata};
